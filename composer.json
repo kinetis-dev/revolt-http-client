@@ -1,6 +1,6 @@
 {
     "name": "kinetis/revolt-http-client",
-    "description": "A Revolt-native, Fiber-suspending implementation of Symfony's HttpClientInterface — usable standalone by any project (AsyncAws or otherwise), not only Kinetis.",
+    "description": "A Revolt-native, Fiber-suspending implementation of Symfony's HttpClientInterface, usable standalone by any project (AsyncAws or otherwise), not only Kinetis.",
     "type": "library",
     "license": "MIT",
     "authors": [
@@ -19,8 +19,8 @@
     "require-dev": {
         "infection/infection": "^0.35.15",
         "kinetis/framework": "dev-main",
-        "phpstan/phpstan": "^2.2.8",
-        "phpunit/phpunit": "^13.3.3",
+        "phpstan/phpstan": "^2.4.0",
+        "phpunit/phpunit": "^13.5.1",
         "vimeo/psalm": "^7.29.0"
     },
     "autoload": {

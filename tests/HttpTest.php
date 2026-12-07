@@ -47,7 +47,7 @@ final class HttpTest extends TestCase
     }
 
     /**
-     * `php -S` gives no fixed readiness signal of its own — a real TCP
+     * `php -S` gives no fixed readiness signal of its own, so a real TCP
      * connect attempt, polled with a bounded deadline, in place of a
      * fixed sleep that races the server's own startup.
      */

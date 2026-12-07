@@ -24,8 +24,8 @@ final class AmpHttpClientFactory
     /**
      * One request is one wire attempt: the Amp delegate is the connection
      * pool itself, with no interceptor above it. A repeat belongs to
-     * whoever can count it against a deadline and a budget —
-     * {@see Http::withRetries()}, or an SDK's own retry policy — rather
+     * whoever can count it against a deadline and a budget
+     * ({@see Http::withRetries()}, or an SDK's own retry policy) rather
      * than happening two levels below the API where nothing sees it. A
      * transport injected into {@see Http} instead of this one is the
      * caller's to hold to that same one attempt per request.

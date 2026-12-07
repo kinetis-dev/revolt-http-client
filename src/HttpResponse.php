@@ -113,7 +113,7 @@ final class HttpResponse
         return $status >= 300 && $status < 400;
     }
 
-    /** Any 4xx — the request was wrong. */
+    /** Any 4xx: the request was wrong. */
     public function clientError(): bool
     {
         $status = $this->status();
@@ -121,7 +121,7 @@ final class HttpResponse
         return $status >= 400 && $status < 500;
     }
 
-    /** Any 5xx — the server failed. */
+    /** Any 5xx: the server failed. */
     public function serverError(): bool
     {
         return $this->status() >= 500;
@@ -131,8 +131,8 @@ final class HttpResponse
      * The body, read once and kept, decoded from gzip or deflate when its
      * `Content-Encoding` says so. The ceiling
      * {@see Http::withMaxResponseBytes()} sets bounds it at every point a
-     * body can pass it — a `Content-Length` past it, the bytes on the
-     * wire, and the decoded bytes as they are produced — so no path ends
+     * body can pass it (a `Content-Length` past it, the bytes on the
+     * wire, and the decoded bytes as they are produced), so no path ends
      * with the whole of an untrusted reply in memory. An encoding this
      * client does not decode, and compressed data that is corrupt or
      * truncated, fail with the `Conversion` category. A body
@@ -172,8 +172,8 @@ final class HttpResponse
      * the one every other read shares, and the byte ceiling counts every
      * decoded piece, so a piece that would carry the total past it is
      * never handed over. A `Content-Length` past the ceiling is refused here,
-     * before anything is read. Leaving the loop early — `break`, an
-     * exception, or dropping the generator — releases the transport
+     * before anything is read. Leaving the loop early (`break`, an
+     * exception, or dropping the generator) releases the transport
      * response. The body is read once: after this, {@see body()},
      * {@see json()} and another call here fail with the `Consumed`
      * category, as a call here does after {@see body()}.
@@ -225,7 +225,7 @@ final class HttpResponse
     }
 
     /**
-     * One value from the decoded body at a dot path — `data.items.0.id` —
+     * One value from the decoded body at a dot path (`data.items.0.id`)
      * or $default when nothing is there.
      */
     public function jsonPath(string $path, mixed $default = null): mixed
@@ -273,7 +273,7 @@ final class HttpResponse
     }
 
     /**
-     * Releases the response body without reading it — the explicit end
+     * Releases the response body without reading it: the explicit end
      * of this object's ownership. It never throws and never blocks, and
      * calling it again does nothing; every read after it fails with the
      * `Discarded` category, an earlier full read included.

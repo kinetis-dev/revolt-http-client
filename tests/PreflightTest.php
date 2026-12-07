@@ -125,7 +125,7 @@ final class PreflightTest extends TestCase
 
     /**
      * The validated URL alone owns the authority a request is routed to,
-     * so a caller cannot name a different one — including through a
+     * so a caller cannot name a different one, including through a
      * shared proxy that would route on the header rather than the URL.
      */
     #[DataProvider('ownedHeaderProvider')]

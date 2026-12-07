@@ -220,7 +220,7 @@ final class HttpRetryTest extends TestCase
     /**
      * A transport that refuses to construct the request answers the same
      * way however many times it is asked, so it is refused rather than
-     * repeated — and the vendor message it refused with never surfaces.
+     * repeated, and the vendor message it refused with never surfaces.
      */
     public function test_a_transport_that_refuses_to_build_the_request_is_not_retried(): void
     {

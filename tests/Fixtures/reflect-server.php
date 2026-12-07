@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 /**
  * Reflects the request back as JSON so a test can assert on what the
- * client actually sent — method, path, query, headers, and body.
+ * client actually sent: method, path, query, headers, and body.
  *
  * `/status/{code}` answers with that status instead, for the error-status
  * paths, `/not-json` returns a body that isn't JSON at all, `/big-int`
@@ -15,7 +15,7 @@ declare(strict_types=1);
  * `/bytes/{n}` answers with n bytes and the Content-Length that goes
  * with them. `/stream/{n}` answers with the same n bytes flushed a
  * kilobyte at a time, which leaves the built-in server no length to
- * declare — the shape that makes a client measure a transfer as it
+ * declare, the shape that makes a client measure a transfer as it
  * arrives rather than believe a header. `/gzip/{n}` answers with n
  * highly compressible bytes gzipped, whatever the request asked to
  * accept, which is the shape where bytes on the wire and bytes in

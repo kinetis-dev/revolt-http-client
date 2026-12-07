@@ -355,7 +355,7 @@ final class Preflight
     }
 
     /**
-     * Scheme, host, and port when it is not the scheme's default — the
+     * Scheme, host, and port when it is not the scheme's default: the
      * only part of a URL that ever reaches an exception message.
      *
      * @param array<string, int|string> $parts

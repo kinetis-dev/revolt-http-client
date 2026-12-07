@@ -88,7 +88,7 @@ final class HttpCredentialOriginTest extends TestCase
     }
 
     /**
-     * With a base URL set, every request URL is relative to it — an
+     * With a base URL set, every request URL is relative to it: an
      * absolute one is refused whichever origin it names, so no call site
      * can choose where the credential goes.
      */

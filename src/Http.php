@@ -127,7 +127,7 @@ final class Http
     /**
      * Prefixed to every request. Its path is a prefix joined by
      * concatenation and never replaced, and once it is set a request URL
-     * must be relative to it — which is what keeps a configured
+     * must be relative to it, which is what keeps a configured
      * Authorization header on one origin.
      */
     public function withBaseUrl(#[SensitiveParameter] string $baseUrl): self
@@ -394,8 +394,8 @@ final class Http
     }
 
     /**
-     * One attempt, then as many more as $retries allows — `withRetries()`
-     * for an idempotent method, none for any other — and every redirect
+     * One attempt, then as many more as $retries allows (`withRetries()`
+     * for an idempotent method, none for any other), and every redirect
      * `withRedirects()` follows, all inside a single deadline: each
      * attempt gets only what is left of it, and the {@see ResponseBudget}
      * handed to the surviving response carries the same deadline into

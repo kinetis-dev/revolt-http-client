@@ -14,7 +14,7 @@ use RuntimeException;
  * Every instance is built here, from fixed text plus values already
  * validated: the request method, the origin (scheme, host, non-default
  * port), an HTTP status, and a {@see HttpFailure} category. A vendor
- * exception is never chained and its message never copied — a
+ * exception is never chained and its message never copied: a
  * lower-level HTTP or DNS client routinely names the full URI it failed
  * on, and an exception message is what a logging pipeline records by
  * default. Rendered trace arguments are covered by
@@ -32,7 +32,7 @@ final class HttpRequestException extends RuntimeException
 
     /**
      * A client, a call, or a body this package will not send. $problem
-     * is fixed text written at the call site, never caller input — the
+     * is fixed text written at the call site, never caller input, the
      * rule every constructor here follows.
      */
     public static function invalidRequest(string $problem): self
@@ -54,7 +54,7 @@ final class HttpRequestException extends RuntimeException
         );
     }
 
-    /** The whole operation — every attempt and every backoff — ran past its budget. */
+    /** The whole operation (every attempt and every backoff) ran past its budget. */
     public static function timedOut(string $method, string $origin, float $budget, int $attempts): self
     {
         return new self(

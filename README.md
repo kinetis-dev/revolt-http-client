@@ -22,7 +22,7 @@ Part of [Kinetis](https://kinetis.dev/), a non-blocking PHP framework for
 API-first applications, developed in the
 [kinetis-dev/kinetis](https://github.com/kinetis-dev/kinetis) monorepo.
 
-Built for Kinetis, but usable in any PHP project — this package depends
+Built for Kinetis, but usable in any PHP project: this package depends
 on nothing beyond `symfony/http-client` (and its
 `symfony/http-client-contracts`), `amphp/http-client`, and
 `revolt/event-loop`. No [`kinetis/framework`](https://github.com/kinetis-dev/framework) required.
@@ -85,8 +85,8 @@ In a Kinetis application, `Kinetis\Async\concurrently()` does the same.
   refused on a request that could be retried, rather than resent. A
   server's `Retry-After` is never cut short: a wait that does not fit
   the deadline ends the retries. `withTimeout()` bounds the whole
-  operation on a monotonic clock — every attempt, every backoff, and
-  every read of the response — and is enforced here rather than trusted
+  operation on a monotonic clock (every attempt, every backoff, and
+  every read of the response) and is enforced here rather than trusted
   to the transport. `withPacer()` spaces attempts to a host, across
   worker processes, inside that deadline; the
   [HTTP client guide](https://kinetis.dev/docs/revolt-http-client.html#http-client-pacing)
@@ -98,8 +98,8 @@ In a Kinetis application, `Kinetis\Async\concurrently()` does the same.
   they are produced, so a small compressed reply cannot inflate past it.
   Another content encoding, and compressed data that is corrupt or
   truncated, fail rather than pass through.
-- **Failures carry no secrets.** `HttpRequestException` — the one
-  exception type this package throws — carries the request method, the
+- **Failures carry no secrets.** `HttpRequestException`, the one
+  exception type this package throws, carries the request method, the
   origin, a status, and a category from a fixed list. No path, no query
   string, no header, no credential, no body, and no vendor exception
   chained behind it.
@@ -129,8 +129,8 @@ $response = $client->request('GET', 'https://example.com/');
 
 ## Using it with AsyncAws
 
-Every AsyncAws client — S3, SQS, SES, DynamoDB, or any of its other
-services — extends `AsyncAws\Core\AbstractApi`, whose constructor takes
+Every AsyncAws client (S3, SQS, SES, DynamoDB, or any of its other
+services) extends `AsyncAws\Core\AbstractApi`, whose constructor takes
 an optional `?HttpClientInterface $httpClient`:
 
 ```php
@@ -140,7 +140,7 @@ use Kinetis\RevoltHttpClient\AmpHttpClientFactory;
 $s3 = new S3Client(['region' => 'us-east-1'], null, AmpHttpClientFactory::create());
 ```
 
-Nothing about this is Kinetis-specific — the same pattern works for any
+Nothing about this is Kinetis-specific; the same pattern works for any
 other library that accepts an injectable `HttpClientInterface`.
 
 ## Installation
@@ -155,4 +155,4 @@ Full documentation:
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
