@@ -18,7 +18,7 @@
     },
     "require-dev": {
         "infection/infection": "^0.35.15",
-        "kinetis/framework": "dev-main",
+        "kinetis/framework": "^1.37.0",
         "phpstan/phpstan": "^2.4.0",
         "phpunit/phpunit": "^13.5.1",
         "vimeo/psalm": "^7.29.0"
@@ -36,12 +36,6 @@
     "extra": {
         "kinetis": {}
     },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../framework"
-        }
-    ],
     "config": {
         "sort-packages": true,
         "allow-plugins": {
