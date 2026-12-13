@@ -9,7 +9,7 @@
         }
     ],
     "require": {
-        "php": ">=8.4 <8.6",
+        "php": ">=8.5 <8.7",
         "symfony/http-client": "^8.2.1",
         "symfony/http-client-contracts": "^3.8.1",
         "amphp/http-client": "^5.3.8",
