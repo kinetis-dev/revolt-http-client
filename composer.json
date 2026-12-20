@@ -10,18 +10,18 @@
     ],
     "require": {
         "php": ">=8.5 <8.7",
-        "symfony/http-client": "^8.2.1",
+        "symfony/http-client": "^8.2.2",
         "symfony/http-client-contracts": "^3.8.1",
         "amphp/http-client": "^5.3.8",
         "revolt/event-loop": "^1.1.0",
         "ext-zlib": "*"
     },
     "require-dev": {
-        "infection/infection": "^0.35.15",
+        "infection/infection": "^0.35.16",
         "kinetis/framework": "dev-main",
         "phpstan/phpstan": "^2.4.0",
-        "phpunit/phpunit": "^13.5.2",
-        "vimeo/psalm": "^7.38.0"
+        "phpunit/phpunit": "^13.5.4",
+        "vimeo/psalm": "^7.45.1"
     },
     "autoload": {
         "psr-4": {

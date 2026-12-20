@@ -169,6 +169,7 @@ final class Preflight
      * never sent.
      *
      * @return array{0: string, 1: string}|null the URL to send, and its origin
+     * @psalm-taint-escape ssrf an opted-in redirect, followed only under the withRedirects() rules
      */
     public static function redirectTarget(#[SensitiveParameter] string $current, #[SensitiveParameter] string $location): ?array
     {
