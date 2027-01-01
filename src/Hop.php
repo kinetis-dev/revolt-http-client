@@ -16,7 +16,7 @@ final readonly class Hop
 {
     /**
      * @param array<string, array{name: string, values: non-empty-list<string>}> $headers
-     * @param array<string, mixed> $query sent as the transport's query option
+     * @param array<array-key, mixed> $query sent as the transport's query option
      * @param array<string, mixed> $body a `json` or `body` transport option, or nothing
      */
     public function __construct(

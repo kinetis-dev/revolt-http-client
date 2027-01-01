@@ -122,7 +122,7 @@ final class CookieJar
     private function storeOne(array $target, #[SensitiveParameter] string $line): void
     {
         $attributes = explode(';', $line);
-        $pair = (string) array_shift($attributes);
+        $pair = array_shift($attributes);
         $equals = strpos($pair, '=');
 
         if ($equals === false) {
