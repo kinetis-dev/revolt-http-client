@@ -49,11 +49,12 @@ final class Http
     private const array RETRYABLE_STATUSES = [429, 500, 502, 503, 504];
 
     /**
-     * RFC 9110's idempotent methods, matched exactly. A repeat of any
-     * other request can apply it twice, and neither a dropped connection
-     * nor a retryable status proves the first one was not applied.
+     * RFC 9110's and RFC 10008's idempotent methods, matched exactly. A
+     * repeat of any other request can apply it twice, and neither a
+     * dropped connection nor a retryable status proves the first one was
+     * not applied.
      */
-    private const array IDEMPOTENT_METHODS = ['GET', 'HEAD', 'OPTIONS', 'TRACE', 'PUT', 'DELETE'];
+    private const array IDEMPOTENT_METHODS = ['GET', 'HEAD', 'OPTIONS', 'TRACE', 'PUT', 'DELETE', 'QUERY'];
 
     /** Doubling from here, and always inside the total timeout. */
     private const float FIRST_BACKOFF_SECONDS = 0.1;

@@ -78,8 +78,8 @@ In a Kinetis application, `Kinetis\Async\concurrently()` does the same.
   deadline.** `withRetries()` is the only way to configure retries, the
   transport underneath makes one wire attempt per request, and a
   per-call retry option is refused rather than merged. Retries apply
-  only to exactly `GET`, `HEAD`, `OPTIONS`, `TRACE`, `PUT`, and
-  `DELETE`; every other method, `POST` and `PATCH` included, is sent
+  only to exactly `GET`, `HEAD`, `OPTIONS`, `TRACE`, `PUT`, `DELETE`,
+  and `QUERY`; every other method, `POST` and `PATCH` included, is sent
   once, because neither a dropped connection nor a retryable status
   proves the server did not apply it. A stream or `Closure` body is
   refused on a request that could be retried, rather than resent. A

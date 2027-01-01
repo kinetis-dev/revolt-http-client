@@ -53,7 +53,7 @@ final class HttpRetryTest extends TestCase
      */
     public static function idempotentMethodProvider(): iterable
     {
-        foreach (['GET', 'HEAD', 'OPTIONS', 'TRACE', 'PUT', 'DELETE'] as $method) {
+        foreach (['GET', 'HEAD', 'OPTIONS', 'TRACE', 'PUT', 'DELETE', 'QUERY'] as $method) {
             yield $method => [$method];
         }
     }

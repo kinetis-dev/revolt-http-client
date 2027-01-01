@@ -79,6 +79,21 @@ final class HttpRedirectTest extends TestCase
         self::assertSame('https://api.example.com/v1/next', $transport->urls[1]);
     }
 
+    public function test_a_308_query_is_repeated_with_its_body_at_the_new_location(): void
+    {
+        $transport = $this->redirectingTo('/v1/next', 308);
+
+        $response = new Http($transport)
+            ->withBaseUrl(self::BASE)
+            ->withRedirects()
+            ->send('QUERY', '/start', ['json' => ['status' => 'open']]);
+
+        self::assertSame(200, $response->status());
+        self::assertSame(['QUERY', 'QUERY'], $transport->methods);
+        self::assertSame('https://api.example.com/v1/next', $transport->urls[1]);
+        self::assertSame(['status' => 'open'], $transport->options[1]['json']);
+    }
+
     public function test_a_308_put_with_a_stream_body_is_returned_unfollowed(): void
     {
         $transport = $this->redirectingTo('/v1/next', 308);
